@@ -5,24 +5,19 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts.GetContent
-
-// Required imports
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.*
 
-
 //import androidx.compose.material3.SmallTopAppBar
 import androidx.compose.material3.TopAppBar
-
 
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Icon
-
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -37,35 +32,25 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
-
 import androidx.navigation.compose.*
-
 import coil.compose.rememberAsyncImagePainter
-
 import com.example.funduscare.ui.theme.FundusCareTheme
-
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.MultipartBody
 import okhttp3.RequestBody.Companion.asRequestBody
 import retrofit2.*
 import retrofit2.converter.gson.GsonConverterFactory
 import retrofit2.http.*
-
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.*
-
 import org.json.JSONArray
 import org.json.JSONObject
-
-
 import androidx.navigation.NavHostController
 import com.example.funduscare.ui.FundusCareIcons
-
 
 // -----------------------------------------------------------------------------
 // SCREEN ENUM
@@ -82,10 +67,6 @@ enum class Screen(val route: String, val title: String) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 class MainActivity : ComponentActivity() {
-
-    // -------------------------------------------------------------------------
-    // FIX: Static constants accessible from AppState
-    // -------------------------------------------------------------------------
     companion object {
         const val REPORTS_JSON_FILE = "reports.json"
         const val IMAGE_DIR = "report_images"
@@ -125,7 +106,7 @@ class MainActivity : ComponentActivity() {
 
     private val apiService by lazy {
         Retrofit.Builder()
-            .baseUrl("https://your-api-server.com/api/")
+            .baseUrl("Write the api here")
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(ApiService::class.java)
