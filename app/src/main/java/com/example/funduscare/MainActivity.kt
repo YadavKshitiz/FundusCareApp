@@ -106,7 +106,7 @@ class MainActivity : ComponentActivity() {
 
     private val apiService by lazy {
         Retrofit.Builder()
-            .baseUrl("Write the api here")
+            .baseUrl("https://pileous-delilah-seminally.ngrok-free.dev/")
             .addConverterFactory(GsonConverterFactory.create())
             .build()
             .create(ApiService::class.java)
